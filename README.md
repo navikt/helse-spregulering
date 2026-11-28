@@ -3,6 +3,18 @@
 Lagrer når vedtaksperioder er beregnet og dets skjæringstidspunkt slik at vi er i stand til å reberegne alle perioder som er utbetalt med feil grunnbeløp.
 Sparker i gang G-regulering på alle perioder som har lagt feil G til grunn når vi har fått vite om den nye G'en.
 
+## Hva appen gjør
+
+- Lagrer hvilket grunnbeløp Spleis har brukt for hvert skjæringstidspunkt.
+- Hver midnatt sjekker den om sykefraværstilfeller med skjæringstidspunkt i samme tidsrom har brukt ulike grunnbeløp. Den regner det høyeste grunnbeløpet som riktig, og ber Spleis G-regulere tilfellene som har brukt et lavere.
+- G-reguleringen kan også startes manuelt fra Spout, se under.
+- Forteller på Slack hva den har gjort.
+
+## Integrasjoner
+
+- **Mottar** beregninger og grunnbeløp fra Spleis, tidshendelser fra [sprute](https://github.com/navikt/helse-sprute) og manuelle kommandoer fra Spout på rapiden.
+- **Sender** `grunnbeløpsregulering` til Spleis og meldinger til Slack (via Spammer) på rapiden.
+
 ## Erfaringer fra 2026
 - vi oppdaterte spleis med nytt grunnbeløp og ventet til endringen var ute i produksjon
 - vi sendte så eventet `kjør_grunnbeløpsregulering` fra Spout, **og** oppga `riktigGrunnbeløp` og `grunnbeløpGjelderFra`, altså tok vi sikte på `ManuellGrunnbeløpsreguleringRiver`, ref. erfaringer/tiltak fra 2025
