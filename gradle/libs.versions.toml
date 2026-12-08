@@ -7,7 +7,7 @@ sykepengerGradlePlugins = "20261202.0800"
 flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 hikariCP = "com.zaxxer:HikariCP:7.1.0"
 kotliquery = "com.github.seratch:kotliquery:1.9.1"
-mockk = "io.mockk:mockk:1.14.12"
+mockk = "io.mockk:mockk:1.14.13"
 postgresql = "org.postgresql:postgresql:42.7.15"
 
 rapidsAndRivers = "com.github.navikt:rapids-and-rivers:2026111908531795074794"
